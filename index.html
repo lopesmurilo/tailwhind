@@ -1,46 +1,78 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Formulário de Login</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
-</head>
-<body class="bg-[url('https://source.unsplash.com/1920x1080/?montanha')] bg-cover bg-center min-h-screen flex items-center justify-center dark:bg-gray-900">
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <title>Aula 03: Tailwind CSS - Mobile First</title>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+        }
+    </script>
+  </head>
+  <body class="bg-slate-50 dark:bg-slate-900 transition-colors duration-300 min-h-screen flex flex-col items-center p-6">
 
-  <main class="flex items-center justify-center w-full">
-    <form class="flex flex-col items-center bg-white dark:bg-gray-800 p-8 rounded-xl shadow-lg w-80">
-      
-      <h1 class="text-2xl font-semibold text-gray-800 dark:text-white">Bem-vindo(a)</h1>
-      <h2 class="text-sm text-gray-500 dark:text-gray-300">Insira seus dados de acesso</h2>
+    <div class="w-full max-w-md flex justify-end mb-8">
+        <button id="toggle" class="p-2 bg-slate-200 dark:bg-slate-700
+        rounded-full text-sm font-medium text-slate-800 dark:text-slate-100">
+        🌛 / ☀️ Alterna Tema
 
-      <div class="flex flex-col w-full mt-4 space-y-3">
-        
-        <!-- Email -->
-        <label for="email" class="text-gray-700 dark:text-gray-200 font-semibold">E-mail</label>
-        <div class="relative">
-          <i class="bx bxs-user absolute left-2 top-2 text-gray-400"></i>
-          <input type="email" id="email" placeholder="Seu email:" autocomplete="off"
-            class="w-full pl-8 py-2 border border-gray-300 rounded focus:border-blue-500 focus:ring focus:ring-blue-200 text-sm dark:bg-gray-700 dark:text-white">
-        </div>
+        </button>
+    </div>
 
-        <!-- Senha -->
-        <label for="password" class="text-gray-700 dark:text-gray-200 font-semibold">Senha</label>
-        <div class="relative">
-          <i class="bx bxs-key absolute left-2 top-2 text-gray-400"></i>
-          <input type="password" id="password" placeholder="Sua senha:"
-            class="w-full pl-8 py-2 border border-gray-300 rounded focus:border-blue-500 focus:ring focus:ring-blue-200 text-sm dark:bg-gray-700 dark:text-white">
-        </div>
+    <header class="text-center mb-10">
+        <h1 class="text-3x1 font-bold text-slate-800 dark:text-white md:text-4x1">
+            Fundamentos Tailwild CSS
+        </h1>
+        <p class="text-slate-600 dark:text-slate-400 mt-2">
+            Exemplo de Aula: Mobile First e Dark Mode
+        </p>
+    </header>
 
-        <!-- Esqueceu senha -->
-        <a href="#" class="text-blue-600 hover:text-blue-800 text-sm mt-2">Esqueceu a senha?</a>
+    <main class="bg-white dark:bg-slate-800 p-8 rounded-xl shadow-lg
+    w-full md:w-96 md:mx-auto border border-slate-200 dark:border-slate-700">
+        <h2 class="text-2x1 font-semibold text-slate-800 dark:text-white
+        mb-6 text-center">Login</h2>
+            <div class="flex flex-col gap-4">
+                <div>
+                       <label class="block text-sm font-medium text-slate-700
+                       dark:text-slate-300 mb-1">E-mail</label>
+                       <input type="email" placeholder="seu@email.com" class="w-full border border-slate-300 dark:border-slate-600
+                       rounded-lg p-2.5 bg-transparent dark:text-white
+                       focus: ring-2 focus:ring-red-500 outline-none">
+                </div>
 
-        <!-- Botão -->
-        <input type="submit" value="Login"
-          class="w-full rounded bg-gradient-to-r from-blue-600 to-blue-400 text-white font-semibold py-2 cursor-pointer hover:from-blue-700 hover:to-blue-500">
-      </div>
-    </form>
-  </main>
-</body>
+                <div>
+                    <label class="block text-sm font-medium text-slate-700
+                       dark:text-slate-300 mb-1">Senha</label>
+                    <input type="password" placeholder="******" class="w-full border border-slate-300 dark:border-slate-600
+                       rounded-lg p-2.5 bg-transparent dark:text-white
+                       focus: ring-2 focus:ring-red-500 outline-none">
+                </div>
+                <button class="mt-2 p-3 rounded-lg font-bold transition-all
+                bg-transparent text-red-600 border border-red-600 md:bg-red-600 md:text-white md:border-transparent
+                md:hover:bg-red-700">
+                    Entrar
+
+                </button>
+            </div>
+    </main>
+
+<footer class="mt-12 text-sm text-slate-500 dark:text-slate-500
+text-center max-w-sm">
+    <p>📱 Mobile: Botão transparente/borda vermelha</p>
+    <p>💻 Desktop: Botão fundo vermelho/texto branco</p>
+</footer>
+
+<script>
+    const btn = document.querySelector('#toggle');
+    const html = document.document.documentElement;
+
+    btn.addEventListener('click', () => {
+        html.classList.toggle('dark');
+    } )
+
+</script>
+
 </html>
